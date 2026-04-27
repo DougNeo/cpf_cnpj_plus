@@ -8,36 +8,35 @@ module CpfCnpjPlus
       def self.valid?(cpf)
         cpf = cpf.to_s.gsub(/[^0-9]/, "")
         return false unless cpf.length == 11 && cpf =~ /^\d{11}$/
-        return false if cpj_not_valid?(cpf)
+        return false if cpf_not_valid?(cpf)
 
         first_digit(cpf) && second_digit(cpf)
       end
 
       def self.first_digit(cpf)
-        first_digit = cpf[0..8]
+        base_digits = cpf[0..8]
         soma = 0
         ponteiro = 10
-        first_digit.chars.each do |char|
-          res = (char.to_i * ponteiro)
-          soma += res
+        base_digits.chars.each do |char|
+          soma += char.to_i * ponteiro
           ponteiro -= 1
         end
-        soma * 10 % 11 == cpf[9].to_i
+        result = soma * 10 % 11
+        result == cpf[9].to_i || (result == 10 && cpf[9].to_i.zero?)
       end
 
       def self.second_digit(cpf)
-        second_digit = cpf[0..9]
+        base_digits = cpf[0..9]
         soma = 0
         ponteiro = 11
-        second_digit.chars.each do |char|
-          res = (char.to_i * ponteiro)
-          soma += res
+        base_digits.chars.each do |char|
+          soma += char.to_i * ponteiro
           ponteiro -= 1
         end
         soma * 10 % 11 == cpf[10].to_i || (soma * 10 % 11 == 10 && cpf[10].to_i.zero?)
       end
 
-      def self.cpj_not_valid?(cpf)
+      def self.cpf_not_valid?(cpf)
         cpf = cpf.to_s.gsub(/[^0-9]/, "")
         %w[00000000000 11111111111 22222222222 33333333333
            44444444444 55555555555 66666666666

@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "optparse"
+require_relative "../lib/cpf_cnpj_plus"
+
+options = {}
+OptionParser.new do |opts|
+  opts.banner = "Uso: cpf_plus [opções]"
+  opts.on("--check CPF",    "Valida um CPF")    { |v| options[:check]  = v }
+  opts.on("--format CPF",   "Formata um CPF")   { |v| options[:format] = v }
+  opts.on("--generate",     "Gera um CPF válido") { options[:generate] = true }
+end.parse!
+
+if options[:check]
+  valid = CpfCnpjPlus.valid_cpf?(options[:check])
+  puts valid ? "✅ CPF válido" : "❌ CPF inválido"
+elsif options[:format]
+  result = CpfCnpjPlus.format_cpf(options[:format])
+  puts result || "❌ CPF inválido para formatação"
+elsif options[:generate]
+  puts CpfCnpjPlus.generate_cpf
+else
+  puts "Use --help para ver as opções disponíveis."
+end

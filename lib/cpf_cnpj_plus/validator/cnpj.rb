@@ -8,7 +8,7 @@ module CpfCnpjPlus
       def self.valid?(cnpj)
         cnpj = normalize(cnpj)
         return false unless valid_length?(cnpj)
-        return false if cpj_not_valid?(cnpj)
+        return false if cnpj_not_valid?(cnpj)
         return false unless valid_structure?(cnpj)
 
         base = cnpj[0..11].chars.map { |c| char_to_value(c) }
@@ -30,13 +30,7 @@ module CpfCnpjPlus
       end
 
       def self.char_to_value(char)
-        if ("0".."9").include?(char)
-          char.ord - 48
-        elsif ("A".."Z").include?(char)
-          char.ord - 48 # Ajuste para A=10, B=11, ..., Z=35
-        else
-          raise ArgumentError, "Caractere inválido"
-        end
+        char.ord - 48
       end
 
       def self.calculate_cnpj_digits(base)
@@ -63,7 +57,7 @@ module CpfCnpjPlus
         digit
       end
 
-      def self.cpj_not_valid?(cnpj)
+      def self.cnpj_not_valid?(cnpj)
         cnpj = cnpj.to_s.gsub(/[^0-9]/, "")
         %w[00000000000000 11111111111111 22222222222222 33333333333333
            44444444444444 55555555555555 66666666666666 77777777777777

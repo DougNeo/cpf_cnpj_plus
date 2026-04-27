@@ -13,16 +13,16 @@ Gem::Specification.new do |spec|
                         ferramentas de linha de comando para facilitar integrações em sistemas bancários,
                         governamentais e aplicações Ruby em geral."
 
-  spec.homepage      = "https://github.com/DougNeo/cpf_cnpj_plus.git"
+  spec.homepage      = "https://github.com/DougNeo/cpf_cnpj_plus"
 
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 3.1.0"
 
   spec.metadata["allowed_push_host"] = "https://rubygems.org"
 
-  spec.metadata["homepage_uri"]     = spec.homepage
-  spec.metadata["source_code_uri"]  = "https://github.com/DougNeo/cpf_cnpj_plus.git"
-  spec.metadata["changelog_uri"]    = "https://github.com/DougNeo/cpf_cnpj_plus.git/blob/main/CHANGELOG.md"
+  spec.metadata["homepage_uri"]      = "https://github.com/DougNeo/cpf_cnpj_plus"
+  spec.metadata["source_code_uri"]   = "https://github.com/DougNeo/cpf_cnpj_plus"
+  spec.metadata["changelog_uri"]     = "https://github.com/DougNeo/cpf_cnpj_plus/blob/main/CHANGELOG.md"
 
   gemspec = File.basename(__FILE__)
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|

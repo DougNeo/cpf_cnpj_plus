@@ -1,0 +1,26 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "optparse"
+require_relative "../lib/cpf_cnpj_plus"
+
+options = {}
+OptionParser.new do |opts|
+  opts.banner = "Uso: cnpj_plus [opções]"
+  opts.on("--check CNPJ",    "Valida um CNPJ (numérico ou alfanumérico)") { |v| options[:check]  = v }
+  opts.on("--format CNPJ",   "Formata um CNPJ")                           { |v| options[:format] = v }
+  opts.on("--generate",      "Gera um CNPJ numérico válido")              { options[:generate] = true }
+  opts.on("--alphanumeric",  "Gera um CNPJ alfanumérico (com --generate)") { options[:alphanumeric] = true }
+end.parse!
+
+if options[:check]
+  valid = CpfCnpjPlus.valid?(options[:check])
+  puts valid ? "✅ CNPJ válido" : "❌ CNPJ inválido"
+elsif options[:format]
+  result = CpfCnpjPlus.format_cnpj(options[:format])
+  puts result || "❌ CNPJ inválido para formatação"
+elsif options[:generate]
+  puts CpfCnpjPlus.generate_cnpj(alphanumeric: options[:alphanumeric] || false)
+else
+  puts "Use --help para ver as opções disponíveis."
+end
