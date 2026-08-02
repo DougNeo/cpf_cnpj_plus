@@ -1,5 +1,25 @@
 ## [Unreleased]
 
+## [0.4.0] - 2026-08-01
+
+- Adicionada API unificada que detecta CPF ou CNPJ pelo tamanho do
+  documento: `CpfCnpjPlus.valid?`, `CpfCnpjPlus.format` e
+  `CpfCnpjPlus.generate(:cpf | :cnpj, alphanumeric:)`.
+- Adicionado `CpfCnpjPlus.alphanumeric_cnpj?`, que identifica se um CNPJ
+  válido já usa o novo padrão alfanumérico (útil para auditar bases de
+  dados antes da migração de julho de 2026).
+- `format_cpf`/`format_cnpj` (e a nova `format`) agora aceitam a opção
+  `strict: true`, que retorna `nil` quando os dígitos verificadores ou a
+  estrutura do documento são inválidos, em vez de formatar um documento
+  incorreto silenciosamente.
+- Adicionado validador opcional para ActiveModel/Rails
+  (`require "cpf_cnpj_plus/active_model_validator"`), permitindo
+  `validates :campo, cpf_cnpj: true` (ou `type: :cpf`/`type: :cnpj`) em
+  models. Não é carregado por padrão e não adiciona `activemodel` como
+  dependência de runtime.
+- Testes adicionados para todas as features acima (100% de cobertura de
+  linhas).
+
 ## [0.3.1] - 2026-08-01
 
 - Corrigido `exe/cnpj_plus --check`, que chamava um método inexistente
