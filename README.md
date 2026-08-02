@@ -1,6 +1,10 @@
 # CPF CNPJ Plus
 
-**cpf_cnpj_plus** é uma biblioteca Ruby para **validar, gerar e formatar** números de CPF e CNPJ brasileiros, tanto via código Ruby quanto pela linha de comando.
+[![Gem Version](https://img.shields.io/gem/v/cpf_cnpj_plus.svg)](https://rubygems.org/gems/cpf_cnpj_plus)
+[![Ruby](https://github.com/DougNeo/cpf_cnpj_plus/actions/workflows/main.yml/badge.svg)](https://github.com/DougNeo/cpf_cnpj_plus/actions/workflows/main.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+
+**cpf_cnpj_plus** é uma biblioteca Ruby para **validar, gerar e formatar** números de CPF e CNPJ brasileiros. Funciona em **Ruby puro** (sem dependências de runtime), tem um **validador opcional para Rails/ActiveModel**, e oferece **ferramentas de linha de comando**.
 
 ---
 
@@ -40,23 +44,23 @@ A gem oferece uma API unificada para CPF e CNPJ. Exemplos:
 ```ruby
 require "cpf_cnpj_plus"
 
-CPF
+# CPF
 CpfCnpjPlus.valid_cpf?("123.456.789-09") # => true ou false
 CpfCnpjPlus.format_cpf("12345678909") # => "123.456.789-09"
 CpfCnpjPlus.generate_cpf # => Gera um CPF válido
 
-CNPJ
+# CNPJ
 CpfCnpjPlus.valid_cnpj?("12.345.678/0001-95") # => true ou false
 CpfCnpjPlus.format_cnpj("12345678000195") # => "12.345.678/0001-95"
 CpfCnpjPlus.generate_cnpj # => Gera um CNPJ válido
 
-CNPJ Alfanumérico (novo formato)
+# CNPJ Alfanumérico (novo formato)
 CpfCnpjPlus.valid_cnpj?("12.ABC.345/01DE-35") # => true
 CpfCnpjPlus.format_cnpj("12ABC34501DE35") # => "12.ABC.345/01DE-35"
 CpfCnpjPlus.generate_cnpj(alphanumeric: true) # => Gera um CNPJ alfanumérico válido
 CpfCnpjPlus.alphanumeric_cnpj?("12ABC34501DE35") # => true (identifica se já usa o novo padrão)
 
-API unificada (detecta CPF ou CNPJ pelo tamanho do documento)
+# API unificada (detecta CPF ou CNPJ pelo tamanho do documento)
 CpfCnpjPlus.valid?("123.456.789-09")   # => true ou false
 CpfCnpjPlus.valid?("12.345.678/0001-95") # => true ou false
 CpfCnpjPlus.format("12345678909")      # => "123.456.789-09"
@@ -64,7 +68,7 @@ CpfCnpjPlus.format("12345678000195")   # => "12.345.678/0001-95"
 CpfCnpjPlus.generate(:cpf)             # => Gera um CPF válido
 CpfCnpjPlus.generate(:cnpj, alphanumeric: true) # => Gera um CNPJ alfanumérico válido
 
-Formatação estrita (retorna nil se os dígitos verificadores forem inválidos)
+# Formatação estrita (retorna nil se os dígitos verificadores forem inválidos)
 CpfCnpjPlus.format_cpf("12345678900", strict: true)   # => nil (dígitos verificadores errados)
 CpfCnpjPlus.format_cnpj("12345678000199", strict: true) # => nil (dígitos verificadores errados)
 ```
@@ -107,15 +111,21 @@ $ cnpj_plus --generate
 
 ## Compatibilidade
 
-- Ruby >= 3.1.0
+- Ruby >= 3.1.0 (testado em CI nas versões 3.1, 3.2, 3.3, 3.4 e 4.0).
+- Sem dependências de runtime — funciona em qualquer projeto Ruby puro.
+- Uso com Rails/ActiveModel é opcional: só é necessário se você requerer
+  `cpf_cnpj_plus/active_model_validator` (veja a seção "Validação em
+  Rails/ActiveModel" acima).
 
 ## Contribuição
 
 1. Faça um fork do projeto
 2. Crie sua branch (`git checkout -b minha-feature`)
-3. Commit suas alterações (`git commit -am 'Adiciona nova feature'`)
-4. Faça push para a branch (`git push origin minha-feature`)
-5. Abra um Pull Request
+3. Rode `bundle install` e depois `bundle exec rake` (specs + rubocop) para
+   garantir que tudo continua passando
+4. Commit suas alterações (`git commit -am 'Adiciona nova feature'`)
+5. Faça push para a branch (`git push origin minha-feature`)
+6. Abra um Pull Request
 
 ## Licença
 

@@ -9,9 +9,9 @@ Gem::Specification.new do |spec|
   spec.email         = ["doug.neo@gmail.com"]
 
   spec.summary       = "Validação, geração e formatação de números de CPF e CNPJ para o Brasil."
-  spec.description   = "Fornece métodos práticos para validar, gerar e formatar números de CPF e CNPJ, incluindo
-                        ferramentas de linha de comando para facilitar integrações em sistemas bancários,
-                        governamentais e aplicações Ruby em geral."
+  spec.description   = "Fornece métodos práticos para validar, gerar e formatar números de CPF e CNPJ " \
+                        "(incluindo o novo CNPJ alfanumérico), com API para Ruby puro, validador opcional " \
+                        "para Rails/ActiveModel e ferramentas de linha de comando."
 
   spec.homepage      = "https://github.com/DougNeo/cpf_cnpj_plus"
 
@@ -19,8 +19,8 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.1.0"
 
   spec.metadata["allowed_push_host"] = "https://rubygems.org"
+  spec.metadata["rubygems_mfa_required"] = "true"
 
-  spec.metadata["homepage_uri"]      = "https://github.com/DougNeo/cpf_cnpj_plus"
   spec.metadata["source_code_uri"]   = "https://github.com/DougNeo/cpf_cnpj_plus"
   spec.metadata["changelog_uri"]     = "https://github.com/DougNeo/cpf_cnpj_plus/blob/main/CHANGELOG.md"
 
