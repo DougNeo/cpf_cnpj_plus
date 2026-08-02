@@ -21,5 +21,17 @@ RSpec.describe CpfCnpjPlus::Formatter::Cpf do
     it "returns nil for nil" do
       expect(described_class.format(nil)).to be_nil
     end
+
+    it "formats a CPF with wrong check digits when strict is not set" do
+      expect(described_class.format("10321255785")).to eq("103.212.557-85")
+    end
+
+    it "returns nil for a CPF with wrong check digits when strict: true" do
+      expect(described_class.format("10321255785", strict: true)).to be_nil
+    end
+
+    it "still formats a valid CPF when strict: true" do
+      expect(described_class.format("10321255780", strict: true)).to eq("103.212.557-80")
+    end
   end
 end

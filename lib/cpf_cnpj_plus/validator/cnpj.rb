@@ -57,6 +57,11 @@ module CpfCnpjPlus
         digit
       end
 
+      def self.alphanumeric?(cnpj)
+        cnpj = normalize(cnpj)
+        valid?(cnpj) && cnpj[0..11].match?(/[A-Z]/)
+      end
+
       def self.cnpj_not_valid?(cnpj)
         base = cnpj.to_s[0..11]
         base.to_s.length == 12 && base.chars.uniq.length == 1

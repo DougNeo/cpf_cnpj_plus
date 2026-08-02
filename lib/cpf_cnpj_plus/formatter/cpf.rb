@@ -5,11 +5,12 @@ module CpfCnpjPlus
     # Responsável por formatar números de CPF para exibição.
     # Aplica a máscara padrão XXX.XXX.XXX-XX a partir de uma string numérica.
     class Cpf
-      def self.format(cpf)
-        cpf = cpf.to_s.gsub(/[^0-9]/, "")
-        return nil unless cpf.length == 11
+      def self.format(cpf, strict: false)
+        cleaned = cpf.to_s.gsub(/[^0-9]/, "")
+        return nil unless cleaned.length == 11
+        return nil if strict && !Validator::Cpf.valid?(cleaned)
 
-        "#{cpf[0..2]}.#{cpf[3..5]}.#{cpf[6..8]}-#{cpf[9..10]}"
+        "#{cleaned[0..2]}.#{cleaned[3..5]}.#{cleaned[6..8]}-#{cleaned[9..10]}"
       end
     end
   end

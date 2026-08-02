@@ -33,5 +33,21 @@ RSpec.describe CpfCnpjPlus::Formatter::Cnpj do
     it "returns nil for nil" do
       expect(described_class.format(nil)).to be_nil
     end
+
+    it "formats a CNPJ with wrong check digits when strict is not set" do
+      expect(described_class.format("12345678000199")).to eq("12.345.678/0001-99")
+    end
+
+    it "returns nil for a CNPJ with wrong check digits when strict: true" do
+      expect(described_class.format("12345678000199", strict: true)).to be_nil
+    end
+
+    it "returns nil for letters in the check-digit slot when strict: true" do
+      expect(described_class.format("1234567800ABCD", strict: true)).to be_nil
+    end
+
+    it "still formats a valid CNPJ when strict: true" do
+      expect(described_class.format("12ABC34501DE35", strict: true)).to eq("12.ABC.345/01DE-35")
+    end
   end
 end

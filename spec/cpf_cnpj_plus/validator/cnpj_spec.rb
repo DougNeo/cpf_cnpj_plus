@@ -42,4 +42,18 @@ RSpec.describe CpfCnpjPlus::Validator::Cnpj do
       expect(described_class.valid?(nil)).to be false
     end
   end
+
+  describe ".alphanumeric?" do
+    it "returns true for a valid alphanumeric CNPJ" do
+      expect(described_class.alphanumeric?("12ABC34501DE35")).to be true
+    end
+
+    it "returns false for a valid numeric-only CNPJ" do
+      expect(described_class.alphanumeric?("12.345.678/0001-95")).to be false
+    end
+
+    it "returns false for an invalid CNPJ even if it contains letters" do
+      expect(described_class.alphanumeric?("12ABC34501DE99")).to be false
+    end
+  end
 end
