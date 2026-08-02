@@ -51,10 +51,10 @@ CpfCnpjPlus.format_cnpj("12345678000195") # => "12.345.678/0001-95"
 CpfCnpjPlus.generate_cnpj # => Gera um CNPJ válido
 
 CNPJ Alfanumérico (novo formato)
-CpfCnpjPlus.valid_cnpj?("A1234567B00195") # => true ou false
-CpfCnpjPlus.format_cnpj("A1234567B00195") # => "A1.234.567/B001-95"
+CpfCnpjPlus.valid_cnpj?("12.ABC.345/01DE-35") # => true
+CpfCnpjPlus.format_cnpj("12ABC34501DE35") # => "12.ABC.345/01DE-35"
 CpfCnpjPlus.generate_cnpj(alphanumeric: true) # => Gera um CNPJ alfanumérico válido
-CpfCnpjPlus.alphanumeric_cnpj?("A1234567B00195") # => true (identifica se já usa o novo padrão)
+CpfCnpjPlus.alphanumeric_cnpj?("12ABC34501DE35") # => true (identifica se já usa o novo padrão)
 
 API unificada (detecta CPF ou CNPJ pelo tamanho do documento)
 CpfCnpjPlus.valid?("123.456.789-09")   # => true ou false
@@ -101,7 +101,7 @@ $ cpf_plus --check 123.456.789-09
 $ cpf_plus --format 12345678909
 $ cpf_plus --generate
 $ cnpj_plus --check 12.345.678/0001-95
-$ cnpj_plus --check A12.345.67B/0019-5
+$ cnpj_plus --check 12.ABC.345/01DE-35
 $ cnpj_plus --generate
 ```
 
