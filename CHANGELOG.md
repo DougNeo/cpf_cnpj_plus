@@ -1,5 +1,23 @@
 ## [Unreleased]
 
+## [0.3.1] - 2026-08-01
+
+- Corrigido `exe/cnpj_plus --check`, que chamava um método inexistente
+  (`CpfCnpjPlus.valid?`) e quebrava com `NoMethodError`; agora usa
+  `valid_cnpj?`.
+- Corrigida a rejeição de CNPJs alfanuméricos "conhecidamente inválidos":
+  antes só bases numéricas com todos os dígitos iguais eram rejeitadas;
+  agora qualquer base de 12 caracteres repetidos é rejeitada, incluindo
+  letras (ex.: `"AAAAAAAAAAAA45"`).
+- Removida dependência morta de `byebug` nos specs do validator, que
+  quebrava `bundle exec rspec` em ambiente limpo (CI).
+- Corrigido o workflow de CI, que disparava em push apenas na branch
+  `master` e nunca era executado em `main`.
+- Corrigida a documentação do README, que citava um método
+  `CpfCnpjPlus.generate` inexistente (o correto é `generate_cpf`/`generate_cnpj`).
+- Adicionados testes para os casos acima e para os executáveis
+  `cnpj_plus`/`cpf_plus`.
+
 ## [0.1.0] - 2025-07-06
 
 - Initial release
