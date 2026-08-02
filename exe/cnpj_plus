@@ -14,7 +14,7 @@ OptionParser.new do |opts|
 end.parse!
 
 if options[:check]
-  valid = CpfCnpjPlus.valid?(options[:check])
+  valid = CpfCnpjPlus.valid_cnpj?(options[:check])
   puts valid ? "✅ CNPJ válido" : "❌ CNPJ inválido"
 elsif options[:format]
   result = CpfCnpjPlus.format_cnpj(options[:format])

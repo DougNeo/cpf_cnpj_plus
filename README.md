@@ -43,17 +43,17 @@ require "cpf_cnpj_plus"
 CPF
 CpfCnpjPlus.valid_cpf?("123.456.789-09") # => true ou false
 CpfCnpjPlus.format_cpf("12345678909") # => "123.456.789-09"
-CpfCnpjPlus.generate # => Gera um CPF válido
+CpfCnpjPlus.generate_cpf # => Gera um CPF válido
 
 CNPJ
 CpfCnpjPlus.valid_cnpj?("12.345.678/0001-95") # => true ou false
 CpfCnpjPlus.format_cnpj("12345678000195") # => "12.345.678/0001-95"
-CpfCnpjPlus.generate # => Gera um CNPJ válido
+CpfCnpjPlus.generate_cnpj # => Gera um CNPJ válido
 
 CNPJ Alfanumérico (novo formato)
 CpfCnpjPlus.valid_cnpj?("A1234567B00195") # => true ou false
 CpfCnpjPlus.format_cnpj("A1234567B00195") # => "A1.234.567/B001-95"
-CpfCnpjPlus.generate(alphanumeric: true) # => Gera um CNPJ alfanumérico válido
+CpfCnpjPlus.generate_cnpj(alphanumeric: true) # => Gera um CNPJ alfanumérico válido
 ```
 
 

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "byebug"
 RSpec.describe CpfCnpjPlus::Validator::Cpf do
   describe ".valid?" do
     it "returns true for a valid CPF" do

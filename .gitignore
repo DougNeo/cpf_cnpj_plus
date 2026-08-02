@@ -10,3 +10,6 @@
 # rspec failure tracking
 .rspec_status
 *.gem
+
+# local debugger history
+.byebug_history

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "byebug"
 RSpec.describe CpfCnpjPlus::Validator::Cnpj do
   describe ".valid?" do
     it "returns true for a valid CNPJ" do
@@ -21,6 +20,18 @@ RSpec.describe CpfCnpjPlus::Validator::Cnpj do
 
     it "returns true for a valid CNPJ alphanumeric" do
       expect(described_class.valid?("12ABC34501DE35")).to be true
+    end
+
+    it "returns true for a valid CNPJ alphanumeric with lowercase input" do
+      expect(described_class.valid?("12abc34501de35")).to be true
+    end
+
+    it "returns false for a CNPJ alphanumeric with all base characters the same letter" do
+      expect(described_class.valid?("AAAAAAAAAAAA45")).to be false
+    end
+
+    it "returns false when the check digits contain a letter" do
+      expect(described_class.valid?("12ABC34501DEA5")).to be false
     end
 
     it "returns false for an empty string" do

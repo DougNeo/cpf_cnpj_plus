@@ -58,10 +58,8 @@ module CpfCnpjPlus
       end
 
       def self.cnpj_not_valid?(cnpj)
-        cnpj = cnpj.to_s.gsub(/[^0-9]/, "")
-        %w[00000000000000 11111111111111 22222222222222 33333333333333
-           44444444444444 55555555555555 66666666666666 77777777777777
-           88888888888888 99999999999999].include?(cnpj)
+        base = cnpj.to_s[0..11]
+        base.to_s.length == 12 && base.chars.uniq.length == 1
       end
     end
   end
