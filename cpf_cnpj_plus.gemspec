@@ -34,6 +34,9 @@ Gem::Specification.new do |spec|
   spec.bindir        = "exe"
   spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
-  spec.add_development_dependency "activemodel"
+  # Rails 8 (activemodel >= 8) exige Ruby >= 3.2 via connection_pool, o que
+  # quebraria o CI na versão mínima suportada pela gem (Ruby 3.1). Trava na
+  # série 7.x, que ainda cobre Ruby 3.1-4.0.
+  spec.add_development_dependency "activemodel", "~> 7.2"
   spec.add_development_dependency "simplecov"
 end
