@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+- Adicionado mascaramento de documentos para exibição segura (LGPD):
+  `CpfCnpjPlus.mask_cpf` (`"***.456.789-**"`), `CpfCnpjPlus.mask_cnpj`
+  (`"**.345.678/0001-**"`) e `CpfCnpjPlus.mask` (detecta o tipo). Aceitam
+  `strict: true`, como os métodos de formatação.
+- Validador ActiveModel: nova opção `specific_message: true`, que usa as
+  chaves de erro `:invalid_cpf`, `:invalid_cnpj` ou `:invalid_cpf_cnpj`, com
+  traduções em `pt-BR` e `en`. Sem a opção, o comportamento não muda
+  (continua usando `:invalid`).
+- CI passa a testar o validador também com Rails/ActiveModel 8
+  (`gemfiles/activemodel_8.gemfile`), além da série 7.2.
+
 ## [0.4.0] - 2026-08-01
 
 - Adicionada API unificada que detecta CPF ou CNPJ pelo tamanho do

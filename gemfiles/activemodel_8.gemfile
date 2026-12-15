@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+# Gemfile usado no CI para testar o validador com Rails/ActiveModel 8
+# (exige Ruby >= 3.2). Uso local:
+#   BUNDLE_GEMFILE=gemfiles/activemodel_8.gemfile bundle install
+#   BUNDLE_GEMFILE=gemfiles/activemodel_8.gemfile bundle exec rake
+
+source "https://rubygems.org"
+gemspec path: ".."
+gem "activemodel", "~> 8.0"
+gem "rake", "~> 13.0"
+gem "rspec", "~> 3.0"
+gem "rubocop", "~> 1.21"
+gem "rubocop-rspec", "~> 3.6"

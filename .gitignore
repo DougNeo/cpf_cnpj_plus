@@ -13,3 +13,4 @@
 
 # local debugger history
 .byebug_history
+/gemfiles/*.lock

@@ -1,0 +1,6 @@
+pt-BR:
+  errors:
+    messages:
+      invalid_cpf: "não é um CPF válido"
+      invalid_cnpj: "não é um CNPJ válido"
+      invalid_cpf_cnpj: "não é um CPF ou CNPJ válido"

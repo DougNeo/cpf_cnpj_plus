@@ -10,8 +10,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }} / ${{ matrix.gemfile }}
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/${{ matrix.gemfile }}
     strategy:
+      fail-fast: false
       matrix:
         ruby:
           - '3.1'
@@ -19,6 +22,14 @@ jobs:
           - '3.3'
           - '3.4'
           - '4.0'
+        gemfile:
+          - Gemfile
+        include:
+          # Rails/ActiveModel 8 exige Ruby >= 3.2
+          - ruby: '3.4'
+            gemfile: gemfiles/activemodel_8.gemfile
+          - ruby: '4.0'
+            gemfile: gemfiles/activemodel_8.gemfile
 
     steps:
       - uses: actions/checkout@v7
