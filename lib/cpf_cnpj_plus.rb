@@ -20,6 +20,10 @@ module CpfCnpjPlus
     CpfCnpjPlus::Formatter::Cpf.format(cpf, strict: strict)
   end
 
+  def self.mask_cpf(cpf, strict: false)
+    CpfCnpjPlus::Formatter::Cpf.mask(cpf, strict: strict)
+  end
+
   def self.generate_cpf
     CpfCnpjPlus::Generator::Cpf.generate
   end
@@ -32,6 +36,10 @@ module CpfCnpjPlus
 
   def self.format_cnpj(cnpj, strict: false)
     CpfCnpjPlus::Formatter::Cnpj.format(cnpj, strict: strict)
+  end
+
+  def self.mask_cnpj(cnpj, strict: false)
+    CpfCnpjPlus::Formatter::Cnpj.mask(cnpj, strict: strict)
   end
 
   def self.generate_cnpj(alphanumeric: false)
@@ -56,6 +64,13 @@ module CpfCnpjPlus
     case document_type(doc)
     when :cpf then format_cpf(doc, strict: strict)
     when :cnpj then format_cnpj(doc, strict: strict)
+    end
+  end
+
+  def self.mask(doc, strict: false)
+    case document_type(doc)
+    when :cpf then mask_cpf(doc, strict: strict)
+    when :cnpj then mask_cnpj(doc, strict: strict)
     end
   end
 

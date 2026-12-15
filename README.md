@@ -71,6 +71,12 @@ CpfCnpjPlus.generate(:cnpj, alphanumeric: true) # => Gera um CNPJ alfanumérico 
 # Formatação estrita (retorna nil se os dígitos verificadores forem inválidos)
 CpfCnpjPlus.format_cpf("12345678900", strict: true)   # => nil (dígitos verificadores errados)
 CpfCnpjPlus.format_cnpj("12345678000199", strict: true) # => nil (dígitos verificadores errados)
+
+# Mascaramento para exibição segura (logs, telas, LGPD)
+CpfCnpjPlus.mask_cpf("12345678909")      # => "***.456.789-**"
+CpfCnpjPlus.mask_cnpj("12345678000195")  # => "**.345.678/0001-**"
+CpfCnpjPlus.mask("123.456.789-09")       # => "***.456.789-**" (detecta o tipo)
+CpfCnpjPlus.mask_cpf("12345678900", strict: true) # => nil (dígitos verificadores errados)
 ```
 
 ### Validação em Rails/ActiveModel
@@ -96,6 +102,28 @@ end
 
 Suporta as opções padrão do Rails (`allow_nil`, `allow_blank`, `message`).
 
+#### Mensagens de erro específicas
+
+Por padrão o validador usa o erro `:invalid` do Rails ("não é válido" / "is
+invalid"). Para uma mensagem que diga qual documento está errado, use
+`specific_message: true`:
+
+```ruby
+validates :cpf, cpf_cnpj: { type: :cpf, specific_message: true }
+# => "não é um CPF válido" (pt-BR) / "is not a valid CPF" (en)
+```
+
+As chaves de erro são `:invalid_cpf`, `:invalid_cnpj` e `:invalid_cpf_cnpj`
+(quando o tipo é detectado automaticamente). A gem traz traduções em `pt-BR` e
+`en`, e você pode sobrescrevê-las no `config/locales` da sua aplicação:
+
+```yaml
+pt-BR:
+  errors:
+    messages:
+      invalid_cpf: "CPF inválido"
+```
+
 ### Linha de comando
 
 A gem fornece comandos CLI:
@@ -115,7 +143,7 @@ $ cnpj_plus --generate
 - Sem dependências de runtime — funciona em qualquer projeto Ruby puro.
 - Uso com Rails/ActiveModel é opcional: só é necessário se você requerer
   `cpf_cnpj_plus/active_model_validator` (veja a seção "Validação em
-  Rails/ActiveModel" acima).
+  Rails/ActiveModel" acima). Testado em CI com ActiveModel 7.2 e 8.
 
 ## Contribuição
 
