@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 - Adicionado mascaramento de documentos para exibição segura (LGPD):
   `CpfCnpjPlus.mask_cpf` (`"***.456.789-**"`), `CpfCnpjPlus.mask_cnpj`
   (`"**.345.678/0001-**"`) e `CpfCnpjPlus.mask` (detecta o tipo). Aceitam
@@ -10,6 +12,9 @@
   (continua usando `:invalid`).
 - CI passa a testar o validador também com Rails/ActiveModel 8
   (`gemfiles/activemodel_8.gemfile`), além da série 7.2.
+- Corrigida a medição de cobertura dos testes: o SimpleCov era iniciado
+  depois de a gem ser carregada e só media o validador ActiveModel. Agora
+  mede toda a gem, incluindo branches (100% de linhas e de branches).
 
 ## [0.4.0] - 2026-08-01
 

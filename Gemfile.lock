@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    cpf_cnpj_plus (0.4.0)
+    cpf_cnpj_plus (0.5.0)
 
 GEM
   remote: https://rubygems.org/
