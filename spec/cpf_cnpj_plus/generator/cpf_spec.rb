@@ -23,5 +23,11 @@ RSpec.describe CpfCnpjPlus::Generator::Cpf do
       samples = Array.new(10) { described_class.generate }
       expect(samples.uniq.length).to be > 1
     end
+
+    it "discards a CPF with all digits the same and draws again" do
+      allow(CpfCnpjPlus::Validator::Cpf).to receive(:cpf_not_valid?).and_return(true, false)
+      expect(cpf).to match(/^\d{11}$/)
+      expect(CpfCnpjPlus::Validator::Cpf).to have_received(:cpf_not_valid?).twice
+    end
   end
 end

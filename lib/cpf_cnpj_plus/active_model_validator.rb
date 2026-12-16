@@ -27,9 +27,6 @@ class CpfCnpjValidator < ActiveModel::EachValidator
   SPECIFIC_MESSAGES = { cpf: :invalid_cpf, cnpj: :invalid_cnpj, nil => :invalid_cpf_cnpj }.freeze
 
   def validate_each(record, attribute, value)
-    return if options[:allow_nil] && value.nil?
-    return if options[:allow_blank] && (value.nil? || value.to_s.strip.empty?)
-
     record.errors.add(attribute, options.fetch(:message, error_key)) unless valid_document?(value)
   end
 
