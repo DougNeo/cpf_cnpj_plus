@@ -6,12 +6,13 @@ require "cpf_cnpj_plus/active_model_validator"
 class CpfCnpjValidatorDummy
   include ActiveModel::Model
 
-  attr_accessor :documento, :cpf, :cnpj, :cnpj_opcional
+  attr_accessor :documento, :cpf, :cnpj, :cnpj_opcional, :cpf_opcional
 
   validates :documento, cpf_cnpj: true
   validates :cpf, cpf_cnpj: { type: :cpf }
   validates :cnpj, cpf_cnpj: { type: :cnpj }
   validates :cnpj_opcional, cpf_cnpj: { type: :cnpj }, allow_blank: true
+  validates :cpf_opcional, cpf_cnpj: { type: :cpf }, allow_nil: true
 end
 
 class CpfCnpjValidatorInvalidTypeDummy
@@ -86,7 +87,9 @@ RSpec.describe CpfCnpjValidator do
     record = CpfCnpjValidatorInvalidTypeDummy.new(documento: "103.212.557-80")
     expect { record.valid? }.to raise_error(ArgumentError)
   end
+end
 
+RSpec.describe CpfCnpjValidator, "allow_blank / allow_nil" do
   it "respects allow_blank" do
     record = CpfCnpjValidatorDummy.new(
       documento: "103.212.557-80",
@@ -95,6 +98,15 @@ RSpec.describe CpfCnpjValidator do
       cnpj_opcional: ""
     )
     expect(record).to be_valid
+  end
+
+  it "respects allow_nil, but still validates an empty string" do
+    record = CpfCnpjValidatorDummy.new(documento: "103.212.557-80", cpf: "103.212.557-80", cnpj: "12.345.678/0001-95")
+    expect(record).to be_valid
+
+    record.cpf_opcional = ""
+    expect(record).not_to be_valid
+    expect(record.errors[:cpf_opcional]).not_to be_empty
   end
 end
 

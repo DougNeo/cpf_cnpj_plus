@@ -21,6 +21,12 @@ RSpec.describe CpfCnpjPlus::Generator::Cnpj do
         samples = Array.new(10) { described_class.generate }
         expect(samples.uniq.length).to be > 1
       end
+
+      it "discards a CNPJ with all characters the same and draws again" do
+        allow(CpfCnpjPlus::Validator::Cnpj).to receive(:cnpj_not_valid?).and_return(true, false)
+        expect(cnpj).to match(/^\d{14}$/)
+        expect(CpfCnpjPlus::Validator::Cnpj).to have_received(:cnpj_not_valid?).twice
+      end
     end
 
     context "with alphanumeric: true" do
