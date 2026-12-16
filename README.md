@@ -10,7 +10,7 @@
 
 ## 🚀 Novidade: Suporte a CNPJ Alfanumérico
 
-> **Atenção:** Esta gem já está atualizada para validar e formatar os novos CNPJs alfanuméricos, conforme a alteração anunciada pela Receita Federal para julho de 2026.  
+> **Atenção:** Esta gem já está atualizada para validar e formatar os novos CNPJs alfanuméricos, padrão da Receita Federal em vigor desde julho de 2026.  
 > Assim, seu sistema estará pronto para lidar tanto com o formato tradicional quanto com o novo padrão de CNPJ.
 
 📖 **Saiba mais:** no post [O CNPJ agora tem letras. Seu sistema já sabe disso?](https://dev.to/dougneo/o-cnpj-agora-tem-letras-seu-sistema-ja-sabe-disso-112g) explico o que costuma quebrar nos sistemas, como funciona o novo cálculo do dígito verificador e um checklist de migração.
